@@ -10,9 +10,11 @@ FROM python:3-alpine
 
 # The Alpine inkscape package pulls in zero fonts -- without one, Cairo has
 # no glyphs and every label silently renders blank instead of erroring.
-# fonts/ holds the map's own fonts (Zilla Slab, IBM Plex Sans and Mono, as
-# .woff from the @fontsource npm packages, SIL OFL 1.1; the web map serves
-# the same fonts as .woff2), so the PDF matches the web map.
+# fonts/ holds the map's own fonts (Zilla Slab, IBM Plex Sans and Mono, SIL
+# OFL 1.1; the web map serves the same fonts as .woff2), so the PDF matches
+# the web map. They are .ttf, decompressed from the @fontsource .woff files:
+# fontconfig lists .woff, but Inkscape's text rendering can't load it and
+# silently falls back to DejaVu.
 # DejaVu stays as the fallback for any character they lack.
 RUN apk add --no-cache inkscape font-dejavu fontconfig
 COPY fonts/ /usr/share/fonts/avpvh/
