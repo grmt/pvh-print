@@ -1,7 +1,7 @@
 name: Build and push
 
-# Keeps the pvh-print image (python:3-alpine + Inkscape SVG->PDF export
-# service) current with upstream Python/Alpine/Inkscape security fixes
+# Keeps the avpvh-print-map-service image (python:3-alpine + Inkscape
+# SVG->PDF export service) current with upstream Python/Alpine/Inkscape security fixes
 # without anyone having to remember to rebuild it.
 #
 # Runs on a schedule and always builds with --pull: if the upstream base
@@ -47,4 +47,4 @@ jobs:
           context: .
           pull: true
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/pvh-print:latest
+          tags: ghcr.io/${{ github.repository_owner }}/avpvh-print-map-service:latest
