@@ -10,10 +10,13 @@ FROM python:3-alpine
 
 # The Alpine inkscape package pulls in zero fonts -- without one, Cairo has
 # no glyphs and every label silently renders blank instead of erroring.
-# DejaVu covers the Latin diacritics this map's place names need (Bérismenil,
-# Château..., IJzer) and isn't a pixel-exact match for the map's own IBM Plex
-# / Zilla Slab web fonts, but is a legible, widely-available substitute.
-RUN apk add --no-cache inkscape font-dejavu fontconfig && fc-cache -f
+# fonts/ holds the map's own fonts (Zilla Slab, IBM Plex Sans and Mono, as
+# .woff from the @fontsource npm packages, SIL OFL 1.1; the same files as
+# avpvh-print-map's print-service/fonts), so the PDF matches the web map.
+# DejaVu stays as the fallback for any character they lack.
+RUN apk add --no-cache inkscape font-dejavu fontconfig
+COPY fonts/ /usr/share/fonts/avpvh/
+RUN fc-cache -f
 
 COPY capture_to_pdf.py print_server.py /app/
 WORKDIR /app
