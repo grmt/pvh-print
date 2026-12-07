@@ -19,6 +19,7 @@ on:
       - Dockerfile
       - print_server.py
       - capture_to_pdf.py
+      - fonts/**
       - .github/workflows/build.yml
 
 permissions:
