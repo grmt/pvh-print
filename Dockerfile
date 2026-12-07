@@ -4,15 +4,15 @@
 # WordPress runtime and only reachable on the internal docker network.
 #
 # Rebuilt daily by .github/workflows/build.yml and pushed to GHCR, so
-# consumers just pull ghcr.io/grmt/pvh-print:latest and get upstream
+# consumers just pull ghcr.io/grmt/avpvh-print-map-service:latest and get upstream
 # Python/Alpine/Inkscape security fixes automatically.
 FROM python:3-alpine
 
 # The Alpine inkscape package pulls in zero fonts -- without one, Cairo has
 # no glyphs and every label silently renders blank instead of erroring.
 # fonts/ holds the map's own fonts (Zilla Slab, IBM Plex Sans and Mono, as
-# .woff from the @fontsource npm packages, SIL OFL 1.1; the same files as
-# avpvh-print-map's print-service/fonts), so the PDF matches the web map.
+# .woff from the @fontsource npm packages, SIL OFL 1.1; the web map serves
+# the same fonts as .woff2), so the PDF matches the web map.
 # DejaVu stays as the fallback for any character they lack.
 RUN apk add --no-cache inkscape font-dejavu fontconfig
 COPY fonts/ /usr/share/fonts/avpvh/
